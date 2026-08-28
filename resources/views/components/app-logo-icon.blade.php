@@ -1,0 +1,1 @@
+<img src="{{ asset('assets/img/dark-logo.png') }}" style="width: 40px; height: 40px;">
