@@ -3,12 +3,10 @@
     <head>
         @include('partials.head')
     </head>
-    <body class="min-vh-100 bg-body m-0">
-        <!-- Main Wrapper using Bootstrap Flexbox -->
-        <div class="d-flex min-vh-100">
+    <body class="bg-body m-0">
+        <div class="d-flex vh-100 overflow-hidden">
             
-            <!-- Sidebar -->
-            <div class="d-flex flex-column flex-shrink-0 p-3 bg-body border-end" style="width: 280px;">
+            <div class="d-flex flex-column flex-shrink-0 p-3 bg-body border-end overflow-y-auto" style="width: 280px; height: 100vh;">
                 <a href="{{ route('home') }}" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none">
                     <x-app-logo :href="route('home')" style="height: 32px;" />
                 </a>
@@ -56,8 +54,8 @@
                 </div>
             </div>
 
-            <!-- Content Area -->
-            <div class="flex-grow-1 p-4">
+            <!-- Content Area (Scrollable independently) -->
+            <div class="flex-grow-1 p-4 overflow-y-auto" style="height: 100vh;">
                 {{ $slot }}
             </div>
 

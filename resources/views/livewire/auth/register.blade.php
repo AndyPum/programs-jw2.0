@@ -1,69 +1,86 @@
 <x-layouts::auth :title="__('Register')">
-    <div class="flex flex-col gap-6">
-        <x-auth-header :title="__('Create an account')" :description="__('Enter your details below to create your account')" />
+    <div class="d-flex flex-column gap-4">
+        <div class="text-center mb-2">
+            <h2 class="h4 fw-bold text-white mb-1">{{ __('Create an account') }}</h2>
+            <p class="text-muted small mb-0">{{ __('Enter your details below to create your account') }}</p>
+        </div>
 
         <!-- Session Status -->
-        <x-auth-session-status class="text-center" :status="session('status')" />
+        @if (session('status'))
+            <div class="alert alert-success text-center small py-2 mb-3" role="alert">
+                {{ session('status') }}
+            </div>
+        @endif
 
-        <form method="POST" action="{{ route('register.store') }}" class="flex flex-col gap-6">
+        <form method="POST" action="{{ route('register.store') }}" class="d-flex flex-column gap-3">
             @csrf
-            <!-- Name -->
-            <flux:input
-                name="name"
-                :label="__('Name')"
-                :value="old('name')"
-                type="text"
-                required
-                autofocus
-                autocomplete="name"
-                :placeholder="__('Full name')"
-            />
 
-            <!-- Email Address -->
-            <flux:input
-                name="email"
-                :label="__('Email address')"
-                :value="old('email')"
-                type="email"
-                required
-                autocomplete="email"
-                placeholder="email@example.com"
-            />
+            <div class="mb-2">
+                <label for="name" class="form-label text-white small">{{ __('Name') }}</label>
+                <input 
+                    type="text" 
+                    id="name" 
+                    name="name" 
+                    value="{{ old('name') }}" 
+                    required 
+                    autofocus 
+                    autocomplete="name" 
+                    placeholder="{{ __('Full name') }}" 
+                    class="form-control bg-dark border-secondary text-white shadow-none"
+                >
+            </div>
 
-            <!-- Password -->
-            <flux:input
-                name="password"
-                :label="__('Password')"
-                type="password"
-                required
-                autocomplete="new-password"
-                :placeholder="__('Password')"
-                passwordrules="{{ \Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString() }}"
-                viewable
-            />
+            <div class="mb-2">
+                <label for="email" class="form-label text-white small">{{ __('Email address') }}</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    value="{{ old('email') }}" 
+                    required 
+                    autocomplete="email" 
+                    placeholder="email@example.com" 
+                    class="form-control bg-dark border-secondary text-white shadow-none"
+                >
+            </div>
 
-            <!-- Confirm Password -->
-            <flux:input
-                name="password_confirmation"
-                :label="__('Confirm password')"
-                type="password"
-                required
-                autocomplete="new-password"
-                :placeholder="__('Confirm password')"
-                passwordrules="{{ \Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString() }}"
-                viewable
-            />
+            <div class="mb-2">
+                <label for="password" class="form-label text-white small">{{ __('Password') }}</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    required 
+                    autocomplete="new-password" 
+                    placeholder="{{ __('Password') }}" 
+                    class="form-control bg-dark border-secondary text-white shadow-none"
+                >
+            </div>
 
-            <div class="flex items-center justify-end">
-                <flux:button type="submit" variant="primary" class="w-full" data-test="register-user-button">
+            <div class="mb-2">
+                <label for="password_confirmation" class="form-label text-white small">{{ __('Confirm password') }}</label>
+                <input 
+                    type="password" 
+                    id="password_confirmation" 
+                    name="password_confirmation" 
+                    required 
+                    autocomplete="new-password" 
+                    placeholder="{{ __('Confirm password') }}" 
+                    class="form-control bg-dark border-secondary text-white shadow-none"
+                >
+            </div>
+
+            <div class="d-grid mt-2">
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold" data-test="register-user-button">
                     {{ __('Create account') }}
-                </flux:button>
+                </button>
             </div>
         </form>
 
-        <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-zinc-600 dark:text-zinc-400">
+        <!-- Login Link -->
+        <div class="text-center text-muted small mt-2">
             <span>{{ __('Already have an account?') }}</span>
-            <flux:link :href="route('login')" wire:navigate>{{ __('Log in') }}</flux:link>
+            <a href="{{ route('login') }}" class="text-decoration-none text-primary fw-semibold ms-1">{{ __('Log in') }}</a>
         </div>
     </div>
 </x-layouts::auth>

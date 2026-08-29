@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Congregations extends Model
+class Congregation extends Model
 {
     //
 }

@@ -19,7 +19,13 @@ class DatabaseSeeder extends Seeder
 
         User::factory()->create([
             'name' => 'Test User',
-            'email' => 'test@example.com',
+            'email' => 'asdf@asdf.com',
+            'password' => bcrypt('asdfasdf'),
+        ]);
+
+        $this->call([
+            CongregationSeeder::class,
+            BrotherSeeder::class,
         ]);
     }
 }

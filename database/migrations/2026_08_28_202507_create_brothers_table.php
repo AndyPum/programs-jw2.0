@@ -10,13 +10,15 @@ return new class extends Migration
     {
         Schema::create('brothers', function (Blueprint $table) {
             $table->id();
-             $table->foreignId('congregation_id')->nullable()->constrained('congregations')->nullOnDelete();
-            $table->string('name');
-            $table->string('privilege');
-            $table->integer('genre');
-            $table->integer('age');
-            $table->boolean('marital_status');
-            $table->boolean('baptized');
+            $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('congregation_id')->nullable()->constrained('congregations')->nullOnDelete();
+            $table->integer('couple_id')->nullable();
+            $table->string('name')->nullable();
+            $table->integer('privilege')->default(0);
+            $table->integer('genre')->nullable();
+            $table->integer('age')->nullable();
+            $table->boolean('marital_status')->nullable();
+            $table->boolean('baptized')->nullable();
             $table->date('last_asignation')->nullable();
             $table->timestamps();
         });

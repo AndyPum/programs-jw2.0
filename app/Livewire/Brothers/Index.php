@@ -1,121 +1,133 @@
 <?php
 
-namespace App\Livewire;
+namespace App\Livewire\Brothers;
 
-use App\Models\Brothers;
+use App\Models\Brother;
 use App\Models\Congregation;
 use Livewire\Component;
-use Livewire\Attributes\Validate;
 
-class BrotherssManager extends Component
+class Index extends Component
 {
-    public ?int $Brothers_id = null;
+    public $brother_id = null;
 
-    #[Validate('required|string|max:255')]
-    public string $name = '';
+    public $name = '';
+    public $privilege = 6;
+    public $genre = 0;
+    public $age = null;
 
-    #[Validate('required|string')]
-    public string $privilege = 'Participante';
+    public $marital_status = false;
 
-    #[Validate('required|integer|in:0,1')]
-    public int $genre = 0;
+    public $baptized = false;
 
-    #[Validate('required|integer|min:0|max:120')]
-    public ?int $age = null;
+    public $congregation_id = null;
 
-    #[Validate('required|boolean')]
-    public bool $marital_status = false;
+    public $showformmodal = false;
+    public $showdeletemodal = false;
 
-    #[Validate('required|boolean')]
-    public bool $baptized = false;
+    public function updatedPrivilege($value)
+    {
+        if ($value <= 4) {
+            $this->baptized = true;
+        }
+    }
 
-    #[Validate('nullable|integer')]
-    public ?int $Congregation_id = null;
+    public function rules()
+    {
+        return [
+            'name' => 'required|string|max:255',
+            'privilege' => 'required|integer|max:255',
+            'genre' => 'required|boolean',
+            'age' => 'nullable|integer|min:0',
+            'marital_status' => 'required|boolean',
+            'baptized' => 'required|boolean',
+            'congregation_id' => 'nullable|exists:congregations,id',
+        ];
+    }
 
-    public bool $showFormModal = false;
-    public bool $showDeleteModal = false;
+    public function create()
+    {
+        $this->resetfields();
+        $this->showformmodal = true;
+    }
+
+    public function edit(int $id)
+    {
+        $brothers = Brother::findOrFail($id);
+        
+        $this->brother_id = $brothers->id;
+        $this->name = $brothers->name;
+        $this->privilege = $brothers->privilege;
+        $this->genre = $brothers->genre;
+        $this->age = $brothers->age;
+        $this->marital_status = (bool)$brothers->marital_status;
+        $this->baptized = (bool)$brothers->baptized;
+        $this->congregation_id = $brothers->congregation_id;
+
+        $this->showformmodal = true;
+    }
+
+    public function save()
+    {
+        if ($this->privilege <= 4) {
+            $this->baptized = true;
+        }
+
+        $validated = $this->validate();
+        $validated['congregation_id'] = $this->congregation_id ?: null;
+
+        if ($this->brother_id) {
+            Brother::findOrFail($this->brother_id)->update($validated);
+            session()->flash('msg', 'ok');
+        } else {
+            $validated['last_asignation'] = now();
+            Brother::create($validated);
+            session()->flash('msg', 'ok');
+        }
+
+        $this->closemodals();
+    }
+
+    public function confirmdelete(int $id)
+    {
+        $brothers = Brother::findOrFail($id);
+        $this->brother_id = $brothers->id;
+        $this->name = $brothers->name;
+        $this->showdeletemodal = true;
+    }
+
+    public function delete()
+    {
+        if ($this->brother_id) {
+            Brother::findOrFail($this->brother_id)->delete();
+            session()->flash('msg', 'deleted');
+        }
+
+        $this->closemodals();
+    }
+
+    public function closemodals()
+    {
+        $this->showformmodal = false;
+        $this->showdeletemodal = false;
+        $this->resetfields();
+    }
+
+    private function resetfields()
+    {
+        $this->reset(['brother_id', 'name', 'age', 'congregation_id']);
+        $this->privilege = 6;
+        $this->genre = 0;
+        $this->marital_status = false;
+        $this->baptized = false;
+        $this->resetvalidation();
+    }
 
     public function render()
     {
         return view('livewire.brothers.index', [
-            'hermanos' => Brothers::with('Congregation')->orderBy('name', 'asc')->get(),
-            'Congregations' => Congregation::orderBy('name', 'asc')->get(),
+            'brothers' => Brother::with('congregation')->orderBy('name', 'asc')->get(),
+            'congregations' => Congregation::orderBy('name', 'asc')->get(),
+            'couples' => Brother::where('marital_status', true)->orderBy('name', 'asc')->get(),
         ]);
     }
-
-    public function create(): void
-    {
-        $this->resetFields();
-        $this->showFormModal = true;
-    }
-
-    public function edit(int $id): void
-    {
-        $Brothers = Brothers::findOrFail($id);
-        
-        $this->Brothers_id = $Brothers->id;
-        $this->name = $Brothers->name;
-        $this->privilege = $Brothers->privilege;
-        $this->genre = $Brothers->genre;
-        $this->age = $Brothers->age;
-        $this->marital_status = (bool)$Brothers->marital_status;
-        $this->baptized = (bool)$Brothers->baptized;
-        $this->Congregation_id = $Brothers->Congregation_id;
-
-        $this->showFormModal = true;
-    }
-
-    public function save(): void
-    {
-        $validated = $this->validate();
-        $validated['Congregation_id'] = $this->Congregation_id ?: null;
-
-        if ($this->Brothers_id) {
-            Brothers::findOrFail($this->Brothers_id)->update($validated);
-            session()->flash('msg', 'ok');
-        } else {
-            $validated['last_asignation'] = now();
-            Brothers::create($validated);
-            session()->flash('msg', 'ok');
-        }
-
-        $this->closeModals();
-    }
-
-    public function confirmDelete(int $id): void
-    {
-        $Brothers = Brothers::findOrFail($id);
-        $this->Brothers_id = $Brothers->id;
-        $this->name = $Brothers->name;
-        $this->showDeleteModal = true;
-    }
-
-    public function delete(): void
-    {
-        if ($this->Brothers_id) {
-            Brothers::findOrFail($this->Brothers_id)->delete();
-            session()->flash('msg', 'deleted');
-        }
-
-        $this->closeModals();
-    }
-
-    public function closeModals(): void
-    {
-        $this->showFormModal = false;
-        $this->showDeleteModal = false;
-        $this->resetFields();
-    }
-
-    private function resetFields(): void
-    {
-        $this->reset(['Brothers_id', 'name', 'age', 'Congregation_id']);
-        $this->privilege = 'Participante';
-        $this->genre = 0;
-        $this->marital_status = false;
-        $this->baptized = false;
-        $this->resetValidation();
-    }
-
-  
 }
