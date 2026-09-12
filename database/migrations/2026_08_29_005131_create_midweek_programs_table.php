@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('midweek_programs', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('congregation_id')->nullable()->constrained('congregations')->nullOnDelete();
             $table->date('week_start');
             $table->boolean('is_special')->default(false);
             $table->string('special_reason')->nullable();

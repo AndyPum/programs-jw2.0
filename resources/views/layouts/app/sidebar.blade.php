@@ -1,22 +1,45 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-bs-theme="dark">
+
     <head>
         @include('partials.head')
     </head>
+
     <body class="bg-body m-0">
         <div class="d-flex vh-100 overflow-hidden">
-            
+
             <div class="d-flex flex-column flex-shrink-0 p-3 bg-body border-end overflow-y-auto" style="width: 280px; height: 100vh;">
                 <a href="{{ route('home') }}" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none">
                     <x-app-logo :href="route('home')" style="height: 32px;" />
                 </a>
                 <hr>
-                
+
                 <ul class="nav nav-pills flex-column mb-auto">
                     <li class="nav-item">
                         <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'active' : 'link-body-emphasis' }}" aria-current="page">
-                            <i class="bi bi-house-door-fill me-2"></i>
+                            <i class="bi bi-house-door me-2"></i>
                             {{ __('Home') }}
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="{{ route('midweek-meetings.index') }}" class="nav-link {{ request()->routeIs('midweek-meetings.index') ? 'active' : 'link-body-emphasis' }}" aria-current="page">
+                            <i class="bi bi-card-heading me-2"></i>
+                            {{ __('Midweek Meetings') }}
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="{{ route('brothers.index') }}" class="nav-link {{ request()->routeIs('brothers.index') ? 'active' : 'link-body-emphasis' }}" aria-current="page">
+                            <i class="bi bi-person me-2"></i>
+                            {{ __('Brothers') }}
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="{{ route('midweek-meetings.index') }}" class="nav-link {{ request()->routeIs('midweek-meetings.index') ? 'active' : 'link-body-emphasis' }}" aria-current="page">
+                            <i class="bi bi-clipboard me-2"></i>
+                            {{ __('Board') }}
                         </a>
                     </li>
                 </ul>
@@ -32,7 +55,7 @@
                 </div>
 
                 <hr>
-                
+
                 <!-- Desktop User Menu Dropdown -->
                 <div class="dropdown">
                     <a href="#" class="d-flex align-items-center link-body-emphasis text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
@@ -43,7 +66,9 @@
                     </a>
                     <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
                         <li><a class="dropdown-item" href="{{ route('profile.edit') }}">{{ __('Settings') }}</a></li>
-                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
                         <li>
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
@@ -67,4 +92,5 @@
             </div>
         @endpersist
     </body>
+
 </html>

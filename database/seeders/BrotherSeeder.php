@@ -14,5 +14,12 @@ class BrotherSeeder extends Seeder
     public function run(): void
     {
         Brother::factory()->count(50)->create();
+
+        Brother::create([
+            'user_id' => 1,
+            'congregation_id' => 1,
+            'baptized' => true,
+            'privilege' => 1
+        ]);
     }
 }

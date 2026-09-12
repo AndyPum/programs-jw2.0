@@ -47,8 +47,8 @@
                                 <td class="text-center">
                                     @php
                                         $privilegeText = match ($b->privilege) {
-                                            1 => __('Elders'),
-                                            2 => __('Ministerial Servants'),
+                                            1 => __('Elder'),
+                                            2 => __('Ministerial Servant'),
                                             3 => __('Pioneer'),
                                             4 => __('Baptized'),
                                             5 => __('Publishers'),

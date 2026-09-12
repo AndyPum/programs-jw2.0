@@ -14,7 +14,8 @@ class CongregationSeeder extends Seeder
     public function run(): void
     {
         Congregation::create([
-            'name' => 'Congregation 1',
+            'name' => 'La Libertad Monjas',
+            'access_code' => '123456',
             'city' => 'Cityville',
         ]);
     }

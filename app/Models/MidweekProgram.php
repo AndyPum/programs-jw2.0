@@ -16,4 +16,10 @@ class MidweekProgram extends Model
         'prayer',
         'payload',
     ];
+
+    protected $casts = [
+        'payload' => 'array',
+        'is_special' => 'boolean',
+        'week_start' => 'date',
+    ];
 }

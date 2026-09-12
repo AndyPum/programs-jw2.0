@@ -25,7 +25,7 @@
         </div>
 
         <div class="col">
-            <a href="{{ route('home') }}" class="card bg-dark border-secondary text-decoration-none h-100 shadow-sm transition-hover">
+            <a href="{{ route('board.index', Auth::user()->brother->congregation->slug) }}" class="card bg-dark border-secondary text-decoration-none h-100 shadow-sm transition-hover">
                 <div class="card-body text-center p-4 d-flex flex-column align-items-center justify-content-center">
                     <div class="d-flex align-items-center justify-content-center mb-3 w-75">
                         <img src="{{ asset('assets/img/board-icon.png') }}" alt="Logo" class="img-fluid" style="max-width: 100%; max-height: 100%;">

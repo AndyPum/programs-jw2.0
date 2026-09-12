@@ -33,10 +33,10 @@
                     </div>
                     @if (!empty($chairman) && strlen($chairman) >= 1)
                         @php $chairmanResults = $this->searchBrothers($chairman); @endphp
-                        @if($chairmanResults->isNotEmpty() && !($chairmanResults->count() === 1 && $chairmanResults->first()->name === $chairman))
+                        @if ($chairmanResults->isNotEmpty() && !($chairmanResults->count() === 1 && $chairmanResults->first()->name === $chairman))
                             <div class="position-absolute bg-white shadow rounded-4 border mt-1 w-100" style="z-index: 1000; left: 0;">
                                 <ul class="list-group list-group-flush">
-                                    @foreach($chairmanResults as $brother)
+                                    @foreach ($chairmanResults as $brother)
                                         <button type="button" wire:click="selectBrother('chairman', '{{ $brother->name }}')" class="list-group-item list-group-item-action py-3 fs-5 text-start">
                                             <i class="bi bi-person text-secondary me-2"></i>{{ $brother->name }}
                                         </button>
@@ -85,7 +85,7 @@
                     @if (!empty($songSearch['opening']) && strlen($songSearch['opening']) >= 1 && !str_contains($songSearch['opening'], ' - ') && $this->songs->isNotEmpty())
                         <div class="position-absolute bg-white shadow rounded-4 border mt-1 w-100" style="max-width: 450px; z-index: 1000;">
                             <ul class="list-group list-group-flush">
-                                @foreach($this->songs as $song)
+                                @foreach ($this->songs as $song)
                                     <button type="button" wire:click="selectSong('opening', {{ $song->id }})" class="list-group-item list-group-item-action py-3 fs-5 text-start">
                                         <span class="fw-bold text-primary">#{{ $song->number }}</span> - {{ $song->title }}
                                     </button>
@@ -118,10 +118,10 @@
                                 <input type="text" wire:model.live.debounce.300ms="programData.treasures.{{ $index }}.name" class="form-control form-control-lg fs-4 py-3" placeholder="{{ __('Assignee') }}" autocomplete="off">
                                 @if (!empty($row['name']) && strlen($row['name']) >= 1)
                                     @php $treasureResults = $this->searchBrothers($row['name']); @endphp
-                                    @if($treasureResults->isNotEmpty() && !($treasureResults->count() === 1 && $treasureResults->first()->name === $row['name']))
+                                    @if ($treasureResults->isNotEmpty() && !($treasureResults->count() === 1 && $treasureResults->first()->name === $row['name']))
                                         <div class="position-absolute bg-white shadow rounded-4 border mt-1 w-100" style="z-index: 1000; left: 0;">
                                             <ul class="list-group list-group-flush">
-                                                @foreach($treasureResults as $brother)
+                                                @foreach ($treasureResults as $brother)
                                                     <button type="button" wire:click="selectBrother('programData.treasures.{{ $index }}.name', '{{ $brother->name }}')" class="list-group-item list-group-item-action py-3 fs-5 text-start">
                                                         {{ $brother->name }}
                                                     </button>
@@ -172,10 +172,10 @@
                                 <input type="text" wire:model.live.debounce.300ms="programData.field_ministry.{{ $index }}.student" class="form-control form-control-lg fs-4 py-3" placeholder="{{ __('Student') }}" autocomplete="off">
                                 @if (!empty($row['student']) && strlen($row['student']) >= 1)
                                     @php $studentResults = $this->searchBrothers($row['student']); @endphp
-                                    @if($studentResults->isNotEmpty() && !($studentResults->count() === 1 && $studentResults->first()->name === $row['student']))
+                                    @if ($studentResults->isNotEmpty() && !($studentResults->count() === 1 && $studentResults->first()->name === $row['student']))
                                         <div class="position-absolute bg-white shadow rounded-4 border mt-1 w-100" style="z-index: 1000; left: 0;">
                                             <ul class="list-group list-group-flush">
-                                                @foreach($studentResults as $brother)
+                                                @foreach ($studentResults as $brother)
                                                     <button type="button" wire:click="selectBrother('programData.field_ministry.{{ $index }}.student', '{{ $brother->name }}')" class="list-group-item list-group-item-action py-3 fs-5 text-start">
                                                         {{ $brother->name }}
                                                     </button>
@@ -189,10 +189,10 @@
                                 <input type="text" wire:model.live.debounce.300ms="programData.field_ministry.{{ $index }}.assistant" class="form-control form-control-lg fs-4 py-3" placeholder="{{ __('Assistant') }}" autocomplete="off">
                                 @if (!empty($row['assistant']) && strlen($row['assistant']) >= 1)
                                     @php $assistantResults = $this->searchBrothers($row['assistant']); @endphp
-                                    @if($assistantResults->isNotEmpty() && !($assistantResults->count() === 1 && $assistantResults->first()->name === $row['assistant']))
+                                    @if ($assistantResults->isNotEmpty() && !($assistantResults->count() === 1 && $assistantResults->first()->name === $row['assistant']))
                                         <div class="position-absolute bg-white shadow rounded-4 border mt-1 w-100" style="z-index: 1000; left: 0;">
                                             <ul class="list-group list-group-flush">
-                                                @foreach($assistantResults as $brother)
+                                                @foreach ($assistantResults as $brother)
                                                     <button type="button" wire:click="selectBrother('programData.field_ministry.{{ $index }}.assistant', '{{ $brother->name }}')" class="list-group-item list-group-item-action py-3 fs-5 text-start">
                                                         {{ $brother->name }}
                                                     </button>
@@ -248,7 +248,7 @@
                                     @if (!empty($songSearch['middle']) && strlen($songSearch['middle']) >= 1 && !str_contains($songSearch['middle'], ' - ') && $this->songs->isNotEmpty())
                                         <div class="position-absolute bg-white shadow rounded-4 border mt-1 w-100" style="z-index: 1000; left: 0;">
                                             <ul class="list-group list-group-flush">
-                                                @foreach($this->songs as $song)
+                                                @foreach ($this->songs as $song)
                                                     <button type="button" wire:click="selectSong('middle', {{ $song->id }})" class="list-group-item list-group-item-action py-3 fs-5 text-start">
                                                         <span class="fw-bold text-danger">#{{ $song->number }}</span> - {{ $song->title }}
                                                     </button>
@@ -262,22 +262,21 @@
                                 </div>
                             </div>
                         @else
-                            <!-- Standard Assignment Row -->
                             <div class="row align-items-center g-3 p-3 rounded-4 border">
                                 <div class="col-md-1 col-2">
                                     <input type="number" wire:model="programData.christian_living.{{ $index }}.minutes" class="form-control form-control-lg text-center fs-4 py-3" placeholder="Min">
                                 </div>
-                                <div class="col-md-4 col-10">
+                                <div class="col-md-3 col-10">
                                     <input type="text" wire:model="programData.christian_living.{{ $index }}.assignment" class="form-control form-control-lg fs-4 py-3" placeholder="{{ __('Assignment') }}">
                                 </div>
-                                <div class="col-md-6 col-11 position-relative">
-                                    <input type="text" wire:model.live.debounce.300ms="programData.christian_living.{{ $index }}.name" class="form-control form-control-lg fs-4 py-3" placeholder="{{ __('Assignee') }}" autocomplete="off">
+                                <div class="col-md-{{ $index === count($programData['christian_living']) - 1 ? 3 : 7 }} col-11 position-relative">
+                                    <input type="text" wire:model.live.debounce.300ms="programData.christian_living.{{ $index }}.name" class="form-control form-control-lg fs-4 py-3" placeholder="{{ $index === count($programData['christian_living']) - 1 ? __('Conductor') : __('Assignee') }}" autocomplete="off">
                                     @if (!empty($row['name']) && strlen($row['name']) >= 1)
                                         @php $livingResults = $this->searchBrothers($row['name']); @endphp
-                                        @if($livingResults->isNotEmpty() && !($livingResults->count() === 1 && $livingResults->first()->name === $row['name']))
+                                        @if ($livingResults->isNotEmpty() && !($livingResults->count() === 1 && $livingResults->first()->name === $row['name']))
                                             <div class="position-absolute bg-white shadow rounded-4 border mt-1 w-100" style="z-index: 1000; left: 0;">
                                                 <ul class="list-group list-group-flush">
-                                                    @foreach($livingResults as $brother)
+                                                    @foreach ($livingResults as $brother)
                                                         <button type="button" wire:click="selectBrother('programData.christian_living.{{ $index }}.name', '{{ $brother->name }}')" class="list-group-item list-group-item-action py-3 fs-5 text-start">
                                                             {{ $brother->name }}
                                                         </button>
@@ -287,6 +286,27 @@
                                         @endif
                                     @endif
                                 </div>
+
+                                @if ($index === count($programData['christian_living']) - 1)
+                                    <div class="col-md-3 col-11 position-relative">
+                                        <input type="text" wire:model.live.debounce.300ms="programData.christian_living.{{ $index }}.reader" class="form-control form-control-lg fs-4 py-3" placeholder="{{ __('Reader') }}" autocomplete="off">
+                                        @if (!empty($row['reader']) && strlen($row['reader']) >= 1)
+                                            @php $readerResults = $this->searchBrothers($row['reader']); @endphp
+                                            @if ($readerResults->isNotEmpty() && !($readerResults->count() === 1 && $readerResults->first()->name === $row['reader']))
+                                                <div class="position-absolute bg-white shadow rounded-4 border mt-1 w-100" style="z-index: 1000; left: 0;">
+                                                    <ul class="list-group list-group-flush">
+                                                        @foreach ($readerResults as $brother)
+                                                            <button type="button" wire:click="selectBrother('programData.christian_living.{{ $index }}.reader', '{{ $brother->name }}')" class="list-group-item list-group-item-action py-3 fs-5 text-start">
+                                                                {{ $brother->name }}
+                                                            </button>
+                                                        @endforeach
+                                                    </ul>
+                                                </div>
+                                            @endif
+                                        @endif
+                                    </div>
+                                @endif
+
                                 <div class="col-md-1 col-1 text-end">
                                     <button type="button" wire:click="removeRow('christian_living', {{ $index }})" class="btn btn-lg btn-link text-danger p-0"><i class="bi bi-trash fs-3"></i></button>
                                 </div>
@@ -315,7 +335,7 @@
                         @if (!empty($songSearch['closing']) && strlen($songSearch['closing']) >= 1 && !str_contains($songSearch['closing'], ' - ') && $this->songs->isNotEmpty())
                             <div class="position-absolute bg-white shadow rounded-4 border mt-1 w-100" style="z-index: 1000;">
                                 <ul class="list-group list-group-flush">
-                                    @foreach($this->songs as $song)
+                                    @foreach ($this->songs as $song)
                                         <button type="button" wire:click="selectSong('closing', {{ $song->id }})" class="list-group-item list-group-item-action py-3 fs-5 text-start">
                                             <span class="fw-bold text-primary">#{{ $song->number }}</span> - {{ $song->title }}
                                         </button>
@@ -332,10 +352,10 @@
                         </div>
                         @if (!empty($prayer) && strlen($prayer) >= 1)
                             @php $prayerResults = $this->searchBrothers($prayer); @endphp
-                            @if($prayerResults->isNotEmpty() && !($prayerResults->count() === 1 && $prayerResults->first()->name === $prayer))
+                            @if ($prayerResults->isNotEmpty() && !($prayerResults->count() === 1 && $prayerResults->first()->name === $prayer))
                                 <div class="position-absolute bg-white shadow rounded-4 border mt-1 w-100" style="z-index: 1000; left: 0;">
                                     <ul class="list-group list-group-flush">
-                                        @foreach($prayerResults as $brother)
+                                        @foreach ($prayerResults as $brother)
                                             <button type="button" wire:click="selectBrother('prayer', '{{ $brother->name }}')" class="list-group-item list-group-item-action py-3 fs-5 text-start">
                                                 <i class="bi bi-person text-secondary me-2"></i>{{ $brother->name }}
                                             </button>
@@ -350,10 +370,15 @@
         </div>
     @endif
 
-    <!-- Save Action -->
-    <div class="d-grid mt-5">
-        <button type="button" wire:click="save" class="btn btn-success btn-lg rounded-pill fw-bold shadow py-4 fs-3">
+    <div class="d-flex gap-2 mt-5">
+        <button type="button" wire:click="autoFillProgram" class="btn btn-primary btn-sm col-6 rounded-pill fw-bold shadow py-4 fs-3 text-white">
+            <i class="bi bi-magic me-3"></i> {{ __('Autofill') }}
+        </button>
+        <button type="button" wire:click="save" class="btn btn-success btn-sm rounded-pill col-6 fw-bold shadow py-4 fs-3">
             <i class="bi bi-save me-3"></i> {{ __('Save Program') }}
         </button>
     </div>
+    <a href="{{ route('midweek.pdf', ['week' => $currentWeek]) }}" target="_blank" class="btn btn-danger btn-sm rounded-pill col-4 fw-bold shadow py-4 fs-3 text-center text-white text-decoration-none">
+        <i class="bi bi-file-earmark-pdf me-3"></i> {{ __('Export PDF') }}
+    </a>
 </div>
