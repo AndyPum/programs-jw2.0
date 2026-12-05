@@ -300,6 +300,177 @@
         </div>
     </section>
 
+    {{-- Multilingual / Expanding Languages Section --}}
+    <section id="languages" class="container py-5">
+        <div class="row align-items-center g-4 g-lg-5">
+            {{-- Left Column: Message --}}
+            <div class="col-lg-6 text-center text-lg-start">
+                <span class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle rounded-pill px-3 py-2 mb-3 fw-semibold">
+                    <i class="bi bi-translate me-1"></i> {{ __('Expanding Global Access') }}
+                </span>
+
+                <h2 class="h2 fw-bold mb-3">
+                    {{ __('Built for Congregations in Every Language') }}
+                </h2>
+
+                <p class="text-body-secondary mb-4">
+                    {{ __('We are actively translating the platform and adding new languages continuously so every congregation—regardless of region or native tongue—can organize meetings and share announcements comfortably in their own language.') }}
+                </p>
+
+                <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3 small text-body-secondary">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-globe2 text-primary"></i>
+                        <span>{{ __('Full interface & board localization') }}</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-plus-circle-fill text-success"></i>
+                        <span>{{ __('New languages added regularly') }}</span>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Right Column: Language Showcase Card --}}
+            <div class="col-lg-6">
+                <div class="card bg-body-tertiary border shadow-sm">
+                    <div class="card-header bg-transparent border-bottom py-3 d-flex align-items-center justify-content-between">
+                        <span class="fw-semibold small text-body-secondary">
+                            <i class="bi bi-chat-square-text-fill text-primary me-2"></i>{{ __('Supported & Upcoming Languages') }}
+                        </span>
+                        <span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">
+                            {{ __('Growing Library') }}
+                        </span>
+                    </div>
+
+                    <div class="card-body p-4">
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                            <span class="badge bg-body text-body border px-3 py-2 fs-6 fw-medium">
+                                <i class="bi bi-check-circle-fill text-success me-1"></i> English
+                            </span>
+                            <span class="badge bg-body text-body border px-3 py-2 fs-6 fw-medium">
+                                <i class="bi bi-check-circle-fill text-success me-1"></i> Español
+                            </span>
+                            <span class="badge bg-body text-body border px-3 py-2 fs-6 fw-medium">
+                                <i class="bi bi-check-circle-fill text-success me-1"></i> Português
+                            </span>
+                            <span class="badge bg-body text-body border px-3 py-2 fs-6 fw-medium">
+                                <i class="bi bi-check-circle-fill text-success me-1"></i> Français
+                            </span>
+                            <span class="badge bg-body text-body border px-3 py-2 fs-6 fw-medium">
+                                <i class="bi bi-hourglass-split text-warning me-1"></i> Deutsch
+                            </span>
+                            <span class="badge bg-body text-body border px-3 py-2 fs-6 fw-medium">
+                                <i class="bi bi-hourglass-split text-warning me-1"></i> Italiano
+                            </span>
+                            <span class="badge bg-body text-body border px-3 py-2 fs-6 fw-medium">
+                                <i class="bi bi-hourglass-split text-warning me-1"></i> Tagalog
+                            </span>
+                            <span class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle px-3 py-2 fs-6 fw-semibold">
+                                <i class="bi bi-plus-lg me-1"></i> {{ __('More Coming Soon') }}
+                            </span>
+                        </div>
+
+                        <div class="d-flex align-items-center justify-content-between pt-3 border-top small text-body-secondary">
+                            <span>
+                                <i class="bi bi-check-circle-fill text-success me-1"></i> {{ __('Available now') }}
+                                <span class="mx-2">•</span>
+                                <i class="bi bi-hourglass-split text-warning me-1"></i> {{ __('In translation') }}
+                            </span>
+                            <span class="fw-semibold text-body">
+                                {{ __('100% Free') }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- Custom Feature Request Section --}}
+    <section id="feature-requests" class="bg-body-tertiary border-top border-bottom py-5">
+        <div class="container py-3">
+            <div class="row align-items-center g-4 g-lg-5">
+                {{-- Left Column: 3-Step Visual Workflow --}}
+                <div class="col-lg-6 order-2 order-lg-1">
+                    <div class="card bg-body border shadow-sm">
+                        <div class="card-header bg-transparent border-bottom py-3 d-flex align-items-center justify-content-between">
+                            <span class="fw-semibold small text-body-secondary">
+                                <i class="bi bi-lightbulb-fill text-warning me-2"></i>{{ __('Community-Driven Roadmap') }}
+                            </span>
+                            <span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">
+                                {{ __('Fast Turnaround') }}
+                            </span>
+                        </div>
+
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-start gap-3 mb-3 pb-3 border-bottom">
+                                <div class="rounded-3 bg-primary-subtle text-primary d-flex align-items-center justify-content-center flex-shrink-0" style="width: 42px; height: 42px;">
+                                    <i class="bi bi-chat-left-text-fill"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold">{{ __('1. Share What Your Congregation Needs') }}</div>
+                                    <div class="small text-body-secondary">
+                                        {{ __('Tell us about a workflow, report, or assignment tool that would make your weekly routine easier.') }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start gap-3 mb-3 pb-3 border-bottom">
+                                <div class="rounded-3 bg-info-subtle text-info-emphasis d-flex align-items-center justify-content-center flex-shrink-0" style="width: 42px; height: 42px;">
+                                    <i class="bi bi-code-slash"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold">{{ __('2. We Design & Build It Quickly') }}</div>
+                                    <div class="small text-body-secondary">
+                                        {{ __('We review every suggestion directly and prioritize practical features that help real congregations.') }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="rounded-3 bg-success-subtle text-success d-flex align-items-center justify-content-center flex-shrink-0" style="width: 42px; height: 42px;">
+                                    <i class="bi bi-rocket-takeoff-fill"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold">{{ __('3. Released Free for Everyone') }}</div>
+                                    <div class="small text-body-secondary">
+                                        {{ __('Once ready, the new tool goes live across the platform at zero cost for all congregations.') }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Right Column: Headline & CTA --}}
+                <div class="col-lg-6 order-1 order-lg-2 text-center text-lg-start">
+                    <span class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle rounded-pill px-3 py-2 mb-3 fw-semibold">
+                        <i class="bi bi-wrench-adjustable-circle me-1"></i> {{ __('Built Around Your Needs') }}
+                    </span>
+
+                    <h2 class="h2 fw-bold mb-3">
+                        {{ __('Missing a Feature? Ask and We Will Build It') }}
+                    </h2>
+
+                    <p class="text-body-secondary mb-4">
+                        {{ __('Every congregation has its own way of organizing tasks. If you need a function that is not available yet, send us your request—we actively listen to feedback and work to build and release requested tools as soon as possible.') }}
+                    </p>
+
+                    <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+                        @if (Route::has('feature-requests.create'))
+                            <a href="{{ route('feature-requests.create') }}" class="btn btn-primary px-4 py-2 fw-semibold shadow-sm">
+                                <i class="bi bi-send-fill me-2"></i>{{ __('Request a Feature') }}
+                            </a>
+                        @else
+                            <a href="mailto:{{ config('mail.from.address', 'support@example.com') }}?subject={{ urlencode(__('Feature Request')) }}" class="btn btn-primary px-4 py-2 fw-semibold shadow-sm">
+                                <i class="bi bi-send-fill me-2"></i>{{ __('Request a Feature') }}
+                            </a>
+                        @endif
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     {{-- "Totally Free" Callout Banner --}}
     <section class="container py-5">
         <div class="card bg-body-tertiary shadow-sm">
@@ -311,7 +482,7 @@
                         </div>
                         <h2 class="h3 fw-bold mb-3">{{ __('Completely Free, Made With Love') }}</h2>
                         <p class="text-body-secondary mb-4">
-                            {{ __('This tool was created to help congregations stay organized without financial barriers. Enjoy unlimited access to all features—no trials, no credit cards, and no paywalls.') }}
+                            {{ __('This tool was created by brothers to help congregations stay organized without financial barriers. Enjoy unlimited access to all features—no trials, no credit cards, and no paywalls.') }}
                         </p>
                         @guest
                             @if (Route::has('register'))
