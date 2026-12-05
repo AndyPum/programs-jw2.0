@@ -4,8 +4,8 @@
 
 @php
     $src = $variant === 'light'
-        ? asset('assets/img/light-logo.png')
-        : asset('assets/img/dark-logo.png');
+        ? asset('assets/img/dark-logo.png')
+        : asset('assets/img/light-logo.png');
 @endphp
 
 <img

@@ -16,13 +16,12 @@ use Livewire\Component;
 class CongregationRegister extends Component
 {
     public int $step = 1;
+    public ?string $registrationType = null;
 
-    // Step 1: Congregation fields
     public string $congregation_name = '';
     public string $city = '';
     public string $access_code = '';
 
-    // Step 2: Administrator user fields
     public string $name = '';
     public string $email = '';
     public string $password = '';
@@ -106,10 +105,7 @@ class CongregationRegister extends Component
             return $user;
         });
 
-        Auth::login($user);
-        session()->regenerate();
-
-        $this->redirectRoute('dashboard', navigate: true);
+        $this->redirectRoute('login', navigate: true);
     }
 
     protected function stepOneRules(): array

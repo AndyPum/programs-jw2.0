@@ -13,5 +13,6 @@ class Congregation extends Model
         'city',
         'created_at',
         'updated_at',
+        'access_code',
     ];
 }

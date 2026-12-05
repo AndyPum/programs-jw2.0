@@ -2,7 +2,7 @@
 <div class="bg-body text-body min-vh-100 d-flex flex-column justify-content-between">
 
     {{-- Navbar --}}
-    <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom py-3">
+    <nav class="navbar navbar-expand-lg border-bottom py-3">
         <div class="container">
             <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="{{ url('/') }}">
                 <i class="bi bi-calendar2-check text-primary fs-4"></i>
