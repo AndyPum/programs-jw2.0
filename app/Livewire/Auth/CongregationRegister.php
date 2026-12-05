@@ -2,15 +2,13 @@
 
 namespace App\Livewire\Auth;
 
+use App\Models\Brother;
 use App\Models\Congregation;
 use App\Models\User;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
-use Livewire\Attributes\Layout;
-use Livewire\Attributes\Title;
 use Livewire\Component;
 
 class CongregationRegister extends Component
@@ -18,12 +16,16 @@ class CongregationRegister extends Component
     public int $step = 1;
     public ?string $registrationType = null;
 
+    // Step 1: Congregation fields
     public string $congregation_name = '';
     public string $city = '';
     public string $access_code = '';
 
+    // Step 2: Administrator user & brother profile fields
     public string $name = '';
     public string $email = '';
+    public ?int $age = null;
+    public int $marital_status = 0; // 0 = Single, 1 = Married
     public string $password = '';
     public string $password_confirmation = '';
 
@@ -47,11 +49,13 @@ class CongregationRegister extends Component
     public function generateAccessCode(): void
     {
         $chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-        $code = '';
 
-        for ($i = 0; $i < 6; $i++) {
-            $code .= $chars[random_int(0, strlen($chars) - 1)];
-        }
+        do {
+            $code = '';
+            for ($i = 0; $i < 6; $i++) {
+                $code .= $chars[random_int(0, strlen($chars) - 1)];
+            }
+        } while (Congregation::where('access_code', $code)->exists());
 
         $this->access_code = $code;
         $this->resetErrorBag('access_code');
@@ -88,22 +92,35 @@ class CongregationRegister extends Component
             array_merge($this->stepOneRules(), $this->stepTwoRules())
         );
 
-        $user = DB::transaction(function () use ($validated): User {
+        DB::transaction(function () use ($validated): void {
             $user = User::create([
                 'name' => trim($validated['name']),
                 'email' => Str::lower(trim($validated['email'])),
                 'password' => Hash::make($validated['password']),
             ]);
 
-            Congregation::create([
+            $congregation = Congregation::create([
                 'user_id' => $user->id,
                 'name' => trim($validated['congregation_name']),
                 'city' => trim($validated['city']),
                 'access_code' => Str::upper($validated['access_code']),
             ]);
 
-            return $user;
+            Brother::create([
+                'user_id' => $user->id,
+                'congregation_id' => $congregation->id,
+                'couple_id' => null,
+                'name' => trim($validated['name']),
+                'privilege' => 1, // Elder
+                'genre' => 0,     // Male
+                'age' => $validated['age'],
+                'marital_status' => (bool) $validated['marital_status'],
+                'baptized' => true,
+                'last_asignation' => null,
+            ]);
         });
+
+        session()->flash('status', __('Congregation and administrator account created. You can now log in.'));
 
         $this->redirectRoute('login', navigate: true);
     }
@@ -122,6 +139,8 @@ class CongregationRegister extends Component
         return [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
+            'age' => ['required', 'integer', 'min:1', 'max:120'],
+            'marital_status' => ['required', 'integer', 'in:0,1'],
             'password' => ['required', 'confirmed', Password::defaults()],
         ];
     }

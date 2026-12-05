@@ -54,7 +54,7 @@
             <i class="bi bi-arrow-left me-1"></i> {{ __('Back to options') }}
         </button>
 
-    <!-- OPTION B: Add Congregation Form (Your Existing Flow) -->
+    <!-- OPTION B: Add Congregation Form -->
     @elseif ($registrationType === 'congregation')
         <div class="text-center mb-1">
             <h2 class="h4 fw-bold text-white mb-1">{{ __('Register Your Congregation') }}</h2>
@@ -153,6 +153,27 @@
                         @error('email')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
+                    </div>
+
+                    <div class="row g-2 mb-1">
+                        <div class="col-6">
+                            <label for="age" class="form-label text-white small">{{ __('Age') }}</label>
+                            <input type="number" id="age" wire:model.blur="age" required min="1" max="120" placeholder="35" class="form-control bg-dark border-secondary text-white shadow-none @error('age') is-invalid @enderror">
+                            @error('age')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="col-6">
+                            <label for="marital_status" class="form-label text-white small">{{ __('Marital Status') }}</label>
+                            <select id="marital_status" wire:model="marital_status" required class="form-select bg-dark border-secondary text-white shadow-none @error('marital_status') is-invalid @enderror">
+                                <option value="0">{{ __('Single') }}</option>
+                                <option value="1">{{ __('Married') }}</option>
+                            </select>
+                            @error('marital_status')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
                     </div>
 
                     <div class="mb-1">
