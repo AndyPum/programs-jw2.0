@@ -14,11 +14,17 @@ use App\Livewire\Auth\VerifyCode;
 use App\Livewire\Board\Index as BoardIndex;
 use App\Livewire\Board\MidweekMeetings as BoardMidweekMeetings;
 
+use App\Livewire\Auth\CongregationRegister as CongregationRegister;
+
 Route::get('/access-code', VerifyCode::class)->name('code.verify');
 
 Route::middleware([MiddlewareEnsureCodeIsVerified::class])->group(function () {
     Route::get('/board/midweek-meetings', BoardMidweekMeetings::class)->name('board.public.midweek-meetings');
     Route::get('/board', BoardIndex::class)->name('board.index');
+});
+
+Route::middleware('guest')->group(function () {
+    Route::view('/register', 'auth.register')->name('register');
 });
 
 Route::get('/', PublicHomepage::class)->name('home');
