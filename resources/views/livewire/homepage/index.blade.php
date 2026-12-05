@@ -171,6 +171,135 @@
         </div>
     </section>
 
+    {{-- Security & Encryption Section (40% Text / 60% Vertical Carousel) --}}
+    <section id="security" class="bg-body-tertiary border-top border-bottom py-5">
+        <div class="container py-3">
+            <div class="row align-items-center g-4 g-lg-5">
+                {{-- Left Column (~40%): Security Overview --}}
+                <div class="col-lg-5 text-center text-lg-start">
+                    <span class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle rounded-pill px-3 py-2 mb-3 fw-semibold">
+                        <i class="bi bi-shield-lock-fill me-1"></i> {{ __('Enterprise-Grade Security') }}
+                    </span>
+
+                    <h2 class="h2 fw-bold mb-3">
+                        {{ __('Your Congregation Data Stays Private & Encrypted') }}
+                    </h2>
+
+                    <p class="text-body-secondary mb-4">
+                        {{ __('Built with modern cryptographic standards and strict access isolation so schedules, brother records, and announcements remain protected at every layer.') }}
+                    </p>
+
+                    <div class="d-flex flex-column gap-2 small text-body-secondary text-start">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-check-circle-fill text-success"></i>
+                            <span>{{ __('End-to-end TLS 1.3 transport protection') }}</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-check-circle-fill text-success"></i>
+                            <span>{{ __('AES-256 encryption for sensitive stored records') }}</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-check-circle-fill text-success"></i>
+                            <span>{{ __('Zero third-party data sharing or tracking') }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Right Column (~60%): Vertical Carousel --}}
+                <div class="col-lg-7">
+                    <div id="securityVerticalCarousel" class="carousel slide carousel-vertical d-flex align-items-center gap-3" data-bs-ride="carousel" data-bs-interval="4000">
+                        <div class="carousel-inner flex-grow-1 rounded-3 border bg-body shadow-sm">
+                            <div class="carousel-item active">
+                                <div class="p-4 p-md-5 d-flex flex-column justify-content-center h-100">
+                                    <div class="d-flex align-items-center gap-3 mb-3">
+                                        <div class="rounded-3 bg-primary-subtle text-primary d-flex align-items-center justify-content-center flex-shrink-0" style="width: 52px; height: 52px;">
+                                            <i class="bi bi-lock-fill fs-4"></i>
+                                        </div>
+                                        <div>
+                                            <span class="badge bg-secondary-subtle text-secondary-emphasis mb-1">{{ __('AES-256 & TLS 1.3') }}</span>
+                                            <h3 class="h5 fw-bold mb-0">{{ __('Strong Encryption Everywhere') }}</h3>
+                                        </div>
+                                    </div>
+                                    <p class="text-body-secondary mb-0">
+                                        {{ __('All traffic between your browser and our servers is secured with modern TLS 1.3 encryption, while sensitive congregation data is encrypted at rest using industry-standard AES-256 ciphers.') }}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="carousel-item">
+                                <div class="p-4 p-md-5 d-flex flex-column justify-content-center h-100">
+                                    <div class="d-flex align-items-center gap-3 mb-3">
+                                        <div class="rounded-3 bg-success-subtle text-success d-flex align-items-center justify-content-center flex-shrink-0" style="width: 52px; height: 52px;">
+                                            <i class="bi bi-key-fill fs-4"></i>
+                                        </div>
+                                        <div>
+                                            <span class="badge bg-secondary-subtle text-secondary-emphasis mb-1">{{ __('Argon2id / Bcrypt') }}</span>
+                                            <h3 class="h5 fw-bold mb-0">{{ __('Hardened Account Protection') }}</h3>
+                                        </div>
+                                    </div>
+                                    <p class="text-body-secondary mb-0">
+                                        {{ __('Passwords are never stored in plain text—every credential is salted and hashed with modern memory-hard algorithms, backed by CSRF tokens, strict session protection, and rate-limited logins.') }}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="carousel-item">
+                                <div class="p-4 p-md-5 d-flex flex-column justify-content-center h-100">
+                                    <div class="d-flex align-items-center gap-3 mb-3">
+                                        <div class="rounded-3 bg-info-subtle text-info-emphasis d-flex align-items-center justify-content-center flex-shrink-0" style="width: 52px; height: 52px;">
+                                            <i class="bi bi-diagram-3-fill fs-4"></i>
+                                        </div>
+                                        <div>
+                                            <span class="badge bg-secondary-subtle text-secondary-emphasis mb-1">{{ __('Tenant Isolation & RBAC') }}</span>
+                                            <h3 class="h5 fw-bold mb-0">{{ __('Strict Congregation Access Control') }}</h3>
+                                        </div>
+                                    </div>
+                                    <p class="text-body-secondary mb-0">
+                                        {{ __('Each congregation operates in an isolated data scope with role-based permissions, ensuring only authorized elders or coordinators can view or modify sensitive assignments.') }}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="carousel-item">
+                                <div class="p-4 p-md-5 d-flex flex-column justify-content-center h-100">
+                                    <div class="d-flex align-items-center gap-3 mb-3">
+                                        <div class="rounded-3 bg-warning-subtle text-warning-emphasis d-flex align-items-center justify-content-center flex-shrink-0" style="width: 52px; height: 52px;">
+                                            <i class="bi bi-cloud-check-fill fs-4"></i>
+                                        </div>
+                                        <div>
+                                            <span class="badge bg-secondary-subtle text-secondary-emphasis mb-1">{{ __('Automated Snapshots') }}</span>
+                                            <h3 class="h5 fw-bold mb-0">{{ __('Encrypted Backups & High Reliability') }}</h3>
+                                        </div>
+                                    </div>
+                                    <p class="text-body-secondary mb-0">
+                                        {{ __('Continuous encrypted backups and active firewall protection safeguard your midweek schedules and directory records against accidental loss or unauthorized access.') }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-column align-items-center gap-2 flex-shrink-0">
+                            <button class="btn btn-outline-secondary btn-sm rounded-circle p-0 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;" type="button" data-bs-target="#securityVerticalCarousel" data-bs-slide="prev" aria-label="{{ __('Previous security feature') }}">
+                                <i class="bi bi-chevron-up"></i>
+                            </button>
+
+                            <div class="carousel-indicators position-static d-flex flex-column align-items-center m-0 gap-2">
+                                <button type="button" data-bs-target="#securityVerticalCarousel" data-bs-slide-to="0" class="active rounded-pill" aria-current="true" aria-label="Slide 1"></button>
+                                <button type="button" data-bs-target="#securityVerticalCarousel" data-bs-slide-to="1" class="rounded-pill" aria-label="Slide 2"></button>
+                                <button type="button" data-bs-target="#securityVerticalCarousel" data-bs-slide-to="2" class="rounded-pill" aria-label="Slide 3"></button>
+                                <button type="button" data-bs-target="#securityVerticalCarousel" data-bs-slide-to="3" class="rounded-pill" aria-label="Slide 4"></button>
+                            </div>
+
+                            <button class="btn btn-outline-secondary btn-sm rounded-circle p-0 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;" type="button" data-bs-target="#securityVerticalCarousel" data-bs-slide="next" aria-label="{{ __('Next security feature') }}">
+                                <i class="bi bi-chevron-down"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     {{-- "Totally Free" Callout Banner --}}
     <section class="container py-5">
         <div class="card bg-body-tertiary shadow-sm">
@@ -180,7 +309,7 @@
                         <div class="mb-3">
                             <i class="bi bi-heart-fill text-primary fs-2"></i>
                         </div>
-                        <h2 class="h3 fw-bold mb-3">{{ __('Completely Free, No Subscriptions') }}</h2>
+                        <h2 class="h3 fw-bold mb-3">{{ __('Completely Free, Made With Love') }}</h2>
                         <p class="text-body-secondary mb-4">
                             {{ __('This tool was created to help congregations stay organized without financial barriers. Enjoy unlimited access to all features—no trials, no credit cards, and no paywalls.') }}
                         </p>
