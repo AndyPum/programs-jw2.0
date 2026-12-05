@@ -10,8 +10,6 @@
             </a>
 
             <div class="d-flex align-items-center gap-2">
-                {{-- Placeholder for your Change Theme Button --}}
-
                 @auth
                     <a href="{{ route('dashboard') }}" class="btn btn-primary btn-sm px-3 fw-semibold">
                         {{ __('Go to Dashboard') }}
@@ -31,8 +29,18 @@
     </nav>
 
     {{-- Full-Width Hero Banner --}}
-    <header class="bg-body-tertiary border-bottom py-5 py-lg-6">
-        <div class="container py-4 py-lg-5">
+    <header class="bg-body-tertiary border-bottom py-5 py-lg-6 position-relative overflow-hidden">
+
+        <div class="position-absolute top-0 start-0 w-100 h-100 pe-none" style="
+            background-image: url('{{ asset('assets/img/hero-background.png') }}');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.12;
+            z-index: 0;
+        " aria-hidden="true"></div>
+
+        <div class="container py-4 py-lg-5 position-relative" style="z-index: 1;">
             <div class="row align-items-center g-5">
                 {{-- Left Column: Headline & Call to Action --}}
                 <div class="col-lg-7 text-center text-lg-start">
@@ -193,7 +201,7 @@
     <footer class="border-top py-4 mt-auto">
         <div class="container text-center text-body-secondary small">
             <p class="mb-0">
-                &copy; {{ date('Y') }} {{ config('app.name', 'Congregation Manager') }}. {{ __('Free tool for congregation organization.') }}
+                &copy; {{ date('Y') }} {{ config('app.name', 'Congregation Manager') }}. {{ __('Free tools for JW congregations.') }}
             </p>
         </div>
     </footer>
@@ -204,6 +212,7 @@
     .transition-hover {
         transition: transform 0.2s ease-in-out, border-color 0.2s ease-in-out;
     }
+
     .transition-hover:hover {
         transform: translateY(-4px);
         border-color: var(--bs-primary) !important;
