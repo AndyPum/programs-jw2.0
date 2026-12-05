@@ -2,7 +2,8 @@
 
 use App\Http\Middleware\EnsureCodeIsVerified as MiddlewareEnsureCodeIsVerified;
 use Illuminate\Support\Facades\Route;
-use App\Livewire\Index as IndexLivewire;
+use App\Livewire\Dashboard\Index as IndexDashboard;
+use App\Livewire\Homepage\Index as PublicHomepage;
 
 use App\Livewire\MidweekMeetings\Index as MidweekMeetings;
 use App\Livewire\MidweekMeetings\MidweekExportPDF as MidweekPdfController;
@@ -20,8 +21,10 @@ Route::middleware([MiddlewareEnsureCodeIsVerified::class])->group(function () {
     Route::get('/board', BoardIndex::class)->name('board.index');
 });
 
+Route::get('/', PublicHomepage::class)->name('home');
+
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::get('/', IndexLivewire::class)->name('home');
+    Route::get('/dashboard', IndexDashboard::class)->name('dashboard');
 
     Route::get('/midweek-meetings', MidweekMeetings::class)->name('midweek-meetings.index');
     Route::get('/midweek/pdf/{week}', [MidweekPdfController::class, 'generate'])->name('midweek.pdf');
