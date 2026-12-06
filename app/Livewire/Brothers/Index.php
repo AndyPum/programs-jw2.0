@@ -4,6 +4,7 @@ namespace App\Livewire\Brothers;
 
 use App\Models\Brother;
 use App\Models\Congregation;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class Index extends Component
@@ -125,7 +126,7 @@ class Index extends Component
     public function render()
     {
         return view('livewire.brothers.index', [
-            'brothers' => Brother::with('congregation')->orderBy('name', 'asc')->get(),
+            'brothers' => Brother::where('congregation_id', Auth::user()->congregation_id)->orderBy('name', 'asc')->get(),
             'congregations' => Congregation::orderBy('name', 'asc')->get(),
             'couples' => Brother::where('marital_status', true)->orderBy('name', 'asc')->get(),
         ]);

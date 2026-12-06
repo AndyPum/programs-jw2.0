@@ -81,6 +81,7 @@ If you would like to reuse components from this project or collaborate, please r
 * [x] Public homepage and foundational layout
 * [X] Automated conflict detection for overlapping member assignments in the midweek meetings
 * [X] Printable PDF/export views for midweek meetings
-* 
-* [] Expanded role-based permissions and congregation audit logs
-* [ ] Automated feature and unit test coverage for scheduling rules
+* [ ] Territory control sheets
+* [ ] Expanded role-based permissions and congregation audit logs
+* [ ] Feature request form
+* [ ] Spanish, Portuguese and French Translations
